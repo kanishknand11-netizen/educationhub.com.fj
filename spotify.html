@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduHub | Focus Music</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #07111f, #0d1b2a, #132238);
+    color:white;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    background:#030b1a;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+    font-size:2rem;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+}
+
+/* NEON HOVER */
+
+.nav-links a:hover{
+color:#38bdf8;
+box-shadow:0 0 10px #38bdf8,
+0 0 20px #38bdf8;
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+    padding:80px 20px 50px;
+}
+
+.spotify-logo{
+    width:70px;
+    margin-bottom:20px;
+    filter: drop-shadow(0 0 12px rgba(29,185,84,0.7));
+}
+
+.hero h1{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.hero p{
+    color:#cbd5e1;
+    max-width:750px;
+    margin:auto;
+    line-height:1.8;
+}
+
+/* SECTION */
+.playlist-section{
+    max-width:1200px;
+    margin:auto;
+    padding:40px 20px 80px;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2rem;
+    margin-bottom:40px;
+}
+
+/* GRID */
+.playlist-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+/* CARD */
+.playlist-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:20px;
+    transition:0.3s;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* 🔥 NEON HOVER EFFECT */
+.playlist-card:hover{
+    transform:translateY(-10px) scale(1.05);
+    border-color:#38bdf8;
+
+    box-shadow:
+    0 0 10px #38bdf8,
+    0 0 20px #38bdf8,
+    0 0 40px #38bdf8;
+}
+
+/* Title glow */
+.playlist-card:hover h3{
+    color:#38bdf8;
+    text-shadow:
+    0 0 10px #38bdf8,
+    0 0 20px #38bdf8;
+}
+
+/* Spotify player glow */
+.playlist-card:hover iframe{
+    box-shadow:
+    0 0 10px #38bdf8,
+    0 0 20px #38bdf8;
+}
+/* SPOTIFY PLAYER */
+iframe{
+    width:100%;
+    height:352px;
+    border:none;
+    border-radius:12px;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#030b1a;
+    color:#94a3b8;
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:2.2rem;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">EduHub</div>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="subjects.html">Subjects</a></li>
+        <li><a href="studytools.html">Study Tools</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="about.html">About Us</a></li>
+
+        
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" class="spotify-logo">
+
+    <h1>Focus Music for Students</h1>
+
+    <p>
+        Stay focused, relaxed, and productive with curated Spotify study music.
+        Explore Hindi, English, instrumental, and reggae playlists designed to boost your concentration and reduce stress.
+    </p>
+</section>
+
+<!-- PLAYLISTS -->
+<section class="playlist-section">
+
+<h2 class="section-title">Curated Study Playlists</h2>
+
+<div class="playlist-grid">
+
+<!-- ENGLISH LOFI -->
+<div class="playlist-card">
+    <h3>English Lo-Fi Focus</h3>
+    <p>Perfect for deep concentration and silent study sessions.</p>
+    <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DX8Uebhn9wzrS" allowfullscreen></iframe>
+</div>
+
+<!-- HINDI (FIXED) -->
+<div class="playlist-card">
+    <h3>Hindi Study Vibes</h3>
+    <p>Popular Hindi songs for relaxed and focused study time.</p>
+    <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DXd8cOUiye1o2" allowfullscreen></iframe>
+</div>
+
+<!-- INSTRUMENTAL -->
+<div class="playlist-card">
+    <h3>Instrumental Focus</h3>
+    <p>No lyrics — just pure concentration and productivity.</p>
+    <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DX9sIqqvKsjG8" allowfullscreen></iframe>
+</div>
+
+<!-- MOTIVATION -->
+<div class="playlist-card">
+    <h3>Motivation Boost</h3>
+    <p>Stay energized and push through long study sessions.</p>
+    <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DX3rxVfibe1L0" allowfullscreen></iframe>
+</div>
+
+<!-- REGGAE -->
+<div class="playlist-card">
+    <h3>Reggae Chill</h3>
+    <p>Relax your mind during breaks with smooth reggae vibes.</p>
+    <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DXbSbnqxMTGx9" allowfullscreen></iframe>
+</div>
+
+<!-- CALM -->
+<div class="playlist-card">
+    <h3>Calm Reading</h3>
+    <p>Perfect for reading, writing, and late-night study.</p>
+    <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DWZd79rJ6a7lp" allowfullscreen></iframe>
+</div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+© 2026 EduHub | Focus Music for Students
+</footer>
+
+</body>
+</html>

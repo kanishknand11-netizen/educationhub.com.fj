@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduHub | Student Marks Calculator</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --bg-main: #0f172a;
+            --surface: rgba(30, 41, 59, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent-neon: #38bdf8;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, Arial, sans-serif;
+            background-color: var(--bg-main);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(30, 41, 59, 0.4) 0px, transparent 50%);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* NAVBAR SYNCHRONIZED */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: #020617;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: var(--accent-neon);
+            text-shadow: 0 0 8px var(--accent-neon);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+            font-size: 16px;
+        }
+
+        /* NEON HOVER */
+
+.nav-links a:hover{
+color:#38bdf8;
+box-shadow:0 0 10px #38bdf8,
+0 0 20px #38bdf8;
+}
+
+
+        /* CONTAINER */
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* SUBJECT GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .subject-card {
+            background: var(--surface);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+
+        .subject-card:hover {
+            border-color: var(--accent-neon);
+            transform: translateY(-3px);
+        }
+
+        .subject-card label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--accent-neon);
+            font-weight: 600;
+        }
+
+        .subject-card input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: rgba(15, 23, 42, 0.6);
+            color: white;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .subject-card input:focus {
+            border-color: var(--primary);
+        }
+
+        /* BUTTONS */
+        .buttons {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+        .btn-calc { background: var(--primary); color: white; }
+        .btn-clear { background: rgba(255,255,255,0.1); color: white; }
+        .btn-pdf { background: #10b981; color: white; }
+
+        .btn:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+        /* RESULTS AREA */
+        .results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .stat-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .stat-card p {
+            margin: 0;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent-neon);
+        }
+
+        /* CHART BOX */
+        .chart-container {
+            background: var(--surface);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <a href="index.html" class="logo">EduHub</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="subjects.html">Subjects</a>
+            <a href="studytools.html">Study Tools</a>
+            <a href="community.html">Community</a>
+            <a href="about.html">About Us</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1 class="title">🎓 Performance Calculator</h1>
+
+        <div class="grid">
+            <div class="subject-card"><label>Mathematics</label><input type="number" id="math" placeholder="0-100"></div>
+            <div class="subject-card"><label>English</label><input type="number" id="english" placeholder="0-100"></div>
+            <div class="subject-card"><label>Accounting</label><input type="number" id="accounting" placeholder="0-100"></div>
+            <div class="subject-card"><label>Computer Studies</label><input type="number" id="computer" placeholder="0-100"></div>
+            <div class="subject-card"><label>Economics</label><input type="number" id="economics" placeholder="0-100"></div>
+            <div class="subject-card"><label>Science</label><input type="number" id="science" placeholder="0-100"></div>
+            <div class="subject-card"><label>History</label><input type="number" id="history" placeholder="0-100"></div>
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-calc" onclick="calculateMarks()">Process Analytics</button>
+            <button class="btn btn-clear" onclick="clearMarks()">Reset</button>
+            <button class="btn btn-pdf" onclick="downloadPDF()">Export Transcript (PDF)</button>
+        </div>
+
+        <div class="results">
+            <div class="stat-card"><h3>Total /700</h3><p id="total700">0</p></div>
+            <div class="stat-card"><h3>Best 4 /400</h3><p id="total400">0</p></div>
+            <div class="stat-card"><h3>Average</h3><p id="average">0%</p></div>
+            <div class="stat-card"><h3>Grade</h3><p id="grade">-</p></div>
+            <div class="stat-card"><h3>Division</h3><p id="division">-</p></div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="marksChart"></canvas>
+        </div>
+    </div>
+
+    <script>
+        let chart;
+
+        function getMarks() {
+            return [
+                Number(document.getElementById("math").value) || 0,
+                Number(document.getElementById("english").value) || 0,
+                Number(document.getElementById("accounting").value) || 0,
+                Number(document.getElementById("computer").value) || 0,
+                Number(document.getElementById("economics").value) || 0,
+                Number(document.getElementById("science").value) || 0,
+                Number(document.getElementById("history").value) || 0
+            ];
+        }
+
+        function calculateMarks() {
+            let marks = getMarks();
+
+            for (let m of marks) {
+                if (m < 0 || m > 100) {
+                    alert("Invalid entry: Marks must be between 0 and 100");
+                    return;
+                }
+            }
+
+            let total700 = marks.reduce((a, b) => a + b, 0);
+            let sorted = [...marks].sort((a, b) => b - a);
+            let total400 = sorted[0] + sorted[1] + sorted[2] + sorted[3];
+            let average = (total700 / 7).toFixed(2);
+
+            let grade = "";
+            let division = "";
+
+            if (average >= 80) { grade = "A"; division = "First Class"; }
+            else if (average >= 70) { grade = "B"; division = "Second Class"; }
+            else if (average >= 60) { grade = "C"; division = "Pass"; }
+            else if (average >= 50) { grade = "D"; division = "Low Pass"; }
+            else { grade = "FAIL"; division = "Unsuccessful"; }
+
+            document.getElementById("total700").innerText = total700;
+            document.getElementById("total400").innerText = total400;
+            document.getElementById("average").innerText = average + "%";
+            document.getElementById("grade").innerText = grade;
+            document.getElementById("division").innerText = division;
+
+            createChart(marks);
+        }
+
+        function createChart(marks) {
+            const ctx = document.getElementById("marksChart");
+            if (chart) chart.destroy();
+
+            chart = new Chart(ctx, {
+                type: "bar",
+                data: {
+                    labels: ["Math", "English", "Accounting", "Computer", "Economics", "Science", "History"],
+                    datasets: [{
+                        label: "Marks Achieved",
+                        data: marks,
+                        backgroundColor: '#38bdf8',
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: { labels: { color: "white", font: { family: 'Inter' } } }
+                    },
+                    scales: {
+                        x: { ticks: { color: "#94a3b8" }, grid: { color: "rgba(255,255,255,0.05)" } },
+                        y: { beginAtZero: true, max: 100, ticks: { color: "#94a3b8" }, grid: { color: "rgba(255,255,255,0.05)" } }
+                    }
+                }
+            });
+        }
+
+        function clearMarks() {
+            document.querySelectorAll("input").forEach(i => i.value = "");
+            document.getElementById("total700").innerText = "0";
+            document.getElementById("total400").innerText = "0";
+            document.getElementById("average").innerText = "0%";
+            document.getElementById("grade").innerText = "-";
+            document.getElementById("division").innerText = "-";
+            if (chart) chart.destroy();
+        }
+
+        async function downloadPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const name = prompt("Enter Student Name for the Report:");
+            if (!name) return;
+
+            const subjects = ["Mathematics", "English", "Accounting", "Computer Studies", "Economics", "Science", "History"];
+            const marks = getMarks();
+            const total = document.getElementById("total700").innerText;
+            const avg = document.getElementById("average").innerText;
+            const grd = document.getElementById("grade").innerText;
+            const div = document.getElementById("division").innerText;
+
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(22);
+            doc.text("EduHub Academic Transcript", 105, 25, null, null, "center");
+            
+            doc.setFontSize(12);
+            doc.setFont("helvetica", "normal");
+            doc.text(`Student: ${name}`, 20, 45);
+            doc.text(`Date: ${new Date().toLocaleDateString()}`, 140, 45);
+            doc.line(20, 50, 190, 50);
+
+            let y = 65;
+            doc.setFont("helvetica", "bold");
+            doc.text("Subject", 30, y);
+            doc.text("Marks / 100", 150, y);
+            doc.line(20, y + 2, 190, y + 2);
+
+            y += 12;
+            doc.setFont("helvetica", "normal");
+            for (let i = 0; i < subjects.length; i++) {
+                doc.text(subjects[i], 30, y);
+                doc.text(String(marks[i]), 150, y);
+                y += 10;
+            }
+
+            y += 10;
+            doc.line(20, y, 190, y);
+            y += 15;
+            doc.setFont("helvetica", "bold");
+            doc.text(`Total Score: ${total} / 700`, 30, y);
+            y += 10;
+            doc.text(`Average: ${avg}`, 30, y);
+            y += 10;
+            doc.text(`Grade: ${grd}`, 30, y);
+            y += 10;
+            doc.text(`Classification: ${div}`, 30, y);
+
+            doc.text("________________________", 140, y + 30);
+            doc.text("Academic Registrar", 145, y + 38);
+
+            doc.save(`${name.replace(/\s+/g, '_')}_EduHub_Report.pdf`);
+        }
+    </script>
+</body>
+
+</html>

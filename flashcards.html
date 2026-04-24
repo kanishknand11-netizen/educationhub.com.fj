@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduHub | Flashcards</title>
+
+    <style>
+        /* PAGE BASE */
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+            color: white;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        /* --- SYNCHRONIZED NAVBAR --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: #020617;
+            border-bottom: 1px solid #1e293b;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #38bdf8;
+            text-shadow: 0 0 8px #38bdf8;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #cbd5f5;
+            font-size: 17px;
+            transition: 0.3s;
+            padding: 8px 15px;
+        }
+
+        /* NEON HOVER */
+
+.nav-links a:hover{
+color:#38bdf8;
+box-shadow:0 0 10px #38bdf8,
+0 0 20px #38bdf8;
+}
+
+        /* HEADER & CONTROLS */
+        h1 {
+            margin-top: 50px;
+            font-size: 34px;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        select {
+            padding: 12px 25px;
+            background: #0f172a;
+            color: white;
+            border: 1px solid #38bdf8;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            outline: none;
+            margin-bottom: 20px;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+        }
+
+        /* --- FLASHCARD DESIGN (NEON THEME) --- */
+        .flashcard {
+            width: 90%;
+            max-width: 600px;
+            height: 350px;
+            margin: 20px auto;
+            perspective: 1200px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip {
+            transform: rotateY(180deg);
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            border-radius: 20px;
+            font-size: 26px;
+            font-weight: bold;
+            backface-visibility: hidden;
+            box-sizing: border-box;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-front {
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        .card-back {
+            background: #1e293b;
+            color: #38bdf8;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+            transform: rotateY(180deg);
+            border-color: #38bdf8;
+        }
+
+        /* BUTTONS */
+        .controls {
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 12px;
+            background: #38bdf8;
+            color: #020617;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px #38bdf8;
+            background: #7dd3fc;
+        }
+
+        .progress {
+            margin-top: 25px;
+            color: #94a3b8;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">EduHub</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="subjects.html">Subjects</a></li>
+            <li><a href="studytools.html">Study Tools</a></li>
+            <li><a href="community.html">Community</a></li>
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+    </nav>
+
+    <h1>Active Recall Session</h1>
+
+    <select id="subjectSelect">
+        <option value="math">Mathematics</option>
+        <option value="english">English</option>
+        <option value="accounting">Accounting</option>
+        <option value="computer">Computer Studies</option>
+        <option value="economics">Economics</option>
+        <option value="science">Science</option>
+        <option value="history">History</option>
+    </select>
+
+    <div class="flashcard" onclick="flipCard()">
+        <div class="card-inner" id="card">
+            <div class="card-front" id="question"></div>
+            <div class="card-back" id="answer"></div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="prevCard()">← Previous</button>
+        <button onclick="nextCard()">Next Concept →</button>
+    </div>
+
+    <div class="progress" id="progress"></div>
+
+    <script>
+        // ... (Keep your existing flashcards data and logic here)
+        const flashcards = {
+            math: [
+                { q: "What is Algebra?", a: "Using letters to represent numbers" },
+                { q: "Value of Pi?", a: "3.14159" },
+                { q: "Pythagorean Theorem?", a: "a² + b² = c²" },
+                { q: "Prime number?", a: "Number divisible only by 1 and itself" },
+                { q: "Area of circle?", a: "πr²" },
+                { q: "Circumference of circle?", a: "2πr" },
+                { q: "Rectangle perimeter?", a: "2(l+w)" },
+                { q: "Triangle area?", a: "½ × base × height" },
+                { q: "Square area?", a: "side × side" },
+                { q: "Slope formula?", a: "(y2-y1)/(x2-x1)" },
+                { q: "Mean?", a: "Average" },
+                { q: "Median?", a: "Middle value" },
+                { q: "Mode?", a: "Most frequent value" },
+                { q: "Probability formula?", a: "Favorable/Total outcomes" },
+                { q: "Integer?", a: "Whole number" },
+                { q: "Decimal?", a: "Number with decimal point" },
+                { q: "Percentage?", a: "Fraction out of 100" },
+                { q: "Polygon?", a: "Shape with straight sides" },
+                { q: "Right angle?", a: "90°" },
+                { q: "Straight angle?", a: "180°" },
+                { q: "Symmetry?", a: "Balanced shape" },
+                { q: "Cube number?", a: "n × n × n" },
+                { q: "Square number?", a: "n × n" },
+                { q: "Variable?", a: "Letter representing number" },
+                { q: "Equation?", a: "Statement showing equality" }
+            ],
+            english: [
+                { q: "Noun?", a: "Person place or thing" },
+                { q: "Verb?", a: "Action word" },
+                { q: "Adjective?", a: "Describes noun" },
+                { q: "Adverb?", a: "Describes verb" },
+                { q: "Pronoun?", a: "Replaces noun" },
+                { q: "Synonym?", a: "Similar meaning word" },
+                { q: "Antonym?", a: "Opposite meaning word" },
+                { q: "Sentence?", a: "Complete thought" },
+                { q: "Paragraph?", a: "Group of sentences" },
+                { q: "Subject?", a: "Who or what sentence is about" },
+                { q: "Predicate?", a: "What subject does" },
+                { q: "Past tense?", a: "Action already happened" },
+                { q: "Present tense?", a: "Action happening now" },
+                { q: "Future tense?", a: "Action will happen" },
+                { q: "Comma?", a: "Short pause" },
+                { q: "Full stop?", a: "End of sentence" },
+                { q: "Question mark?", a: "Ends question" },
+                { q: "Exclamation mark?", a: "Shows strong feeling" },
+                { q: "Article?", a: "A, An, The" },
+                { q: "Prefix?", a: "Added before word" },
+                { q: "Suffix?", a: "Added after word" },
+                { q: "Homophone?", a: "Words sounding same" },
+                { q: "Simile?", a: "Comparison using like/as" },
+                { q: "Metaphor?", a: "Direct comparison" },
+                { q: "Dialogue?", a: "Conversation in writing" }
+            ],
+            accounting: [
+                { q: "Accounting?", a: "Recording financial transactions" },
+                { q: "Accounting equation?", a: "Assets = Liabilities + Equity" },
+                { q: "Assets?", a: "Things business owns" },
+                { q: "Liabilities?", a: "Debts" },
+                { q: "Equity?", a: "Owner's share" },
+                { q: "Revenue?", a: "Income" },
+                { q: "Expenses?", a: "Costs" },
+                { q: "Profit?", a: "Revenue - expenses" },
+                { q: "Ledger?", a: "Account book" },
+                { q: "Journal?", a: "First record of transaction" },
+                { q: "Trial balance?", a: "List of balances" },
+                { q: "Balance sheet?", a: "Financial position" },
+                { q: "Income statement?", a: "Shows profit/loss" },
+                { q: "Debit?", a: "Left side" },
+                { q: "Credit?", a: "Right side" },
+                { q: "Capital?", a: "Owner investment" },
+                { q: "Drawings?", a: "Owner withdrawals" },
+                { q: "Inventory?", a: "Goods for sale" },
+                { q: "Cash flow?", a: "Money movement" },
+                { q: "Accounts payable?", a: "Money owed" },
+                { q: "Accounts receivable?", a: "Money to receive" },
+                { q: "Depreciation?", a: "Asset value decrease" },
+                { q: "Bank reconciliation?", a: "Compare bank records" },
+                { q: "Budget?", a: "Financial plan" },
+                { q: "Audit?", a: "Financial inspection" }
+            ],
+            computer: [
+                { q: "Computer?", a: "Electronic data processor" },
+                { q: "CPU?", a: "Central Processing Unit" },
+                { q: "RAM?", a: "Temporary memory" },
+                { q: "ROM?", a: "Permanent memory" },
+                { q: "Hardware?", a: "Physical parts" },
+                { q: "Software?", a: "Programs" },
+                { q: "Internet?", a: "Global network" },
+                { q: "Browser?", a: "Access web" },
+                { q: "Website?", a: "Collection of pages" },
+                { q: "HTML?", a: "Web structure language" },
+                { q: "CSS?", a: "Web design language" },
+                { q: "JavaScript?", a: "Adds interaction" },
+                { q: "Keyboard?", a: "Input device" },
+                { q: "Mouse?", a: "Pointer device" },
+                { q: "Monitor?", a: "Display screen" },
+                { q: "Operating system?", a: "Controls computer" },
+                { q: "File?", a: "Stored data" },
+                { q: "Folder?", a: "Holds files" },
+                { q: "Download?", a: "Receive data" },
+                { q: "Upload?", a: "Send data" },
+                { q: "Cloud storage?", a: "Online storage" },
+                { q: "Virus?", a: "Malicious program" },
+                { q: "Firewall?", a: "Security system" },
+                { q: "Backup?", a: "Copy of data" },
+                { q: "Database?", a: "Organized data" }
+            ],
+            economics: [
+                { q: "Economics?", a: "Study of resources" },
+                { q: "Demand?", a: "Consumers willingness to buy" },
+                { q: "Supply?", a: "Producers willingness to sell" },
+                { q: "Market?", a: "Buyers and sellers meet" },
+                { q: "Opportunity cost?", a: "Next best choice lost" },
+                { q: "Scarcity?", a: "Limited resources" },
+                { q: "Inflation?", a: "Rising prices" },
+                { q: "Deflation?", a: "Falling prices" },
+                { q: "GDP?", a: "Total national output" },
+                { q: "Monopoly?", a: "Single seller" },
+                { q: "Competition?", a: "Many sellers" },
+                { q: "Elastic demand?", a: "Demand changes easily" },
+                { q: "Inelastic demand?", a: "Demand stable" },
+                { q: "Production?", a: "Making goods" },
+                { q: "Consumption?", a: "Using goods" },
+                { q: "Investment?", a: "Spending for future" },
+                { q: "Exports?", a: "Goods sold abroad" },
+                { q: "Imports?", a: "Goods bought abroad" },
+                { q: "Tax?", a: "Government charge" },
+                { q: "Subsidy?", a: "Government support" },
+                { q: "Labour?", a: "Human work" },
+                { q: "Capital?", a: "Machines/tools" },
+                { q: "Entrepreneur?", a: "Business creator" },
+                { q: "Trade?", a: "Exchange goods" },
+                { q: "Economic growth?", a: "Increase production" }
+            ],
+            science: [
+                { q: "Science?", a: "Study of nature" },
+                { q: "Atom?", a: "Smallest matter unit" },
+                { q: "Molecule?", a: "Group of atoms" },
+                { q: "Photosynthesis?", a: "Plants make food" },
+                { q: "Gravity?", a: "Force pulling objects" },
+                { q: "Energy?", a: "Ability to do work" },
+                { q: "Force?", a: "Push or pull" },
+                { q: "Mass?", a: "Amount of matter" },
+                { q: "Weight?", a: "Force of gravity" },
+                { q: "Speed?", a: "Distance/time" },
+                { q: "Cell?", a: "Basic life unit" },
+                { q: "DNA?", a: "Genetic material" },
+                { q: "Evaporation?", a: "Liquid to gas" },
+                { q: "Condensation?", a: "Gas to liquid" },
+                { q: "Melting?", a: "Solid to liquid" },
+                { q: "Freezing?", a: "Liquid to solid" },
+                { q: "Solar system?", a: "Sun and planets" },
+                { q: "Planet?", a: "Orbits sun" },
+                { q: "Star?", a: "Burning gas ball" },
+                { q: "Galaxy?", a: "Group of stars" },
+                { q: "Ecosystem?", a: "Living system" },
+                { q: "Food chain?", a: "Energy transfer" },
+                { q: "Oxygen?", a: "Breathing gas" },
+                { q: "Carbon dioxide?", a: "Plant gas" },
+                { q: "Water cycle?", a: "Water movement" }
+            ],
+            history: [
+                { q: "History?", a: "Study of past" },
+                { q: "Civilization?", a: "Advanced society" },
+                { q: "Ancient Egypt?", a: "Nile civilization" },
+                { q: "Pyramids?", a: "Egyptian tombs" },
+                { q: "Roman Empire?", a: "Powerful ancient empire" },
+                { q: "Middle Ages?", a: "Medieval period" },
+                { q: "Renaissance?", a: "Cultural revival" },
+                { q: "Industrial Revolution?", a: "Machine production" },
+                { q: "World War I?", a: "1914-1918 war" },
+                { q: "World War II?", a: "1939-1945 war" },
+                { q: "Colonization?", a: "Control foreign land" },
+                { q: "Independence?", a: "Freedom rule" },
+                { q: "Primary source?", a: "Original document" },
+                { q: "Secondary source?", a: "Analysis source" },
+                { q: "Archaeology?", a: "Study ancient remains" },
+                { q: "Empire?", a: "Large ruled territory" },
+                { q: "Monarchy?", a: "King or queen rule" },
+                { q: "Democracy?", a: "People rule" },
+                { q: "Revolution?", a: "Sudden change" },
+                { q: "Treaty?", a: "Agreement between nations" },
+                { q: "Timeline?", a: "Chronological events" },
+                { q: "Artifact?", a: "Historical object" },
+                { q: "Culture?", a: "Way of life" },
+                { q: "Migration?", a: "Movement of people" },
+                { q: "Trade route?", a: "Exchange pathway" }
+            ]
+        };
+
+        let currentSubject = "math";
+        let index = 0;
+
+        const question = document.getElementById("question");
+        const answer = document.getElementById("answer");
+        const progress = document.getElementById("progress");
+        const cardElement = document.getElementById("card");
+
+        function loadCard() {
+            const cardData = flashcards[currentSubject][index];
+            question.textContent = cardData.q;
+            answer.textContent = cardData.a;
+            progress.textContent = `Progress: ${index + 1} / ${flashcards[currentSubject].length}`;
+            cardElement.classList.remove("flip");
+        }
+
+        function flipCard() {
+            cardElement.classList.toggle("flip");
+        }
+
+        function nextCard() {
+            index++;
+            if (index >= flashcards[currentSubject].length) index = 0;
+            loadCard();
+        }
+
+        function prevCard() {
+            index--;
+            if (index < 0) index = flashcards[currentSubject].length - 1;
+            loadCard();
+        }
+
+        document.getElementById("subjectSelect").addEventListener("change", function () {
+            currentSubject = this.value;
+            index = 0;
+            loadCard();
+        });
+
+        loadCard();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduHub | Community Discussion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --bg-main: #0f172a;
+            --surface: rgba(30, 41, 59, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent-neon: #38bdf8;
+            --danger: #ef4444;
+            --warning: #fbbf24;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(30, 41, 59, 0.4) 0px, transparent 50%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: #020617;
+            border-bottom: 1px solid #1e293b;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: var(--accent-neon);
+            text-shadow: 0 0 8px var(--accent-neon);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        /* NEON HOVER */
+
+.nav-links a:hover{
+color:#38bdf8;
+box-shadow:0 0 10px #38bdf8,
+0 0 20px #38bdf8;
+}
+
+        /* HERO SECTION */
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        /* CREATE POST BOX */
+        .post-box {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            margin-top: -40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+        }
+
+        .post-box h2 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            color: var(--accent-neon);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.8);
+            color: white;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+
+        textarea { height: 120px; resize: none; }
+
+        .btn-post {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-post:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* SEARCH BAR */
+        .search-container {
+            margin-bottom: 30px;
+        }
+
+        .search-container input {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        /* DISCUSSION CARDS */
+        .post {
+            background: var(--surface);
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .post:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--accent-neon));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .category-tag {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-neon);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .post-content {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            white-space: pre-wrap; /* Preserves line breaks */
+        }
+
+        /* ACTIONS */
+        .post-actions {
+            display: flex;
+            gap: 12px;
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid transparent;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .btn-edit:hover { border-color: var(--warning); color: var(--warning); }
+        .btn-delete:hover { border-color: var(--danger); color: var(--danger); }
+
+        /* REPLIES */
+        .replies-area {
+            margin-top: 20px;
+            padding-left: 15px;
+            border-left: 2px solid var(--border);
+        }
+
+        .reply-card {
+            background: rgba(15, 23, 42, 0.4);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .reply-input-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .reply-input-group input {
+            margin-bottom: 0;
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+
+        .btn-reply {
+            background: var(--primary);
+            border: none;
+            color: white;
+            padding: 0 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">EduHub</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="subjects.html">Subjects</a>
+            <a href="studytools.html">Study Tools</a>
+            <a href="community.html">Community</a>
+            <a href="about.html">About Us</a>
+        </div>
+    </nav>
+
+    <div class="header">
+        <h1>Academic Community</h1>
+        <p>A professional space for students to collaborate and grow together.</p>
+    </div>
+
+    <div class="container">
+        <div class="post-box">
+            <h2>Start a Discussion</h2>
+            <div style="display: flex; gap: 15px;">
+                <input id="name" placeholder="Enter Full Name">
+                <input id="email" placeholder="Enter Email (for contact)">
+            </div>
+            <select id="category">
+                <option>Mathematics</option>
+                <option>Computer Science</option>
+                <option>Science</option>
+                <option>English</option>
+                <option>History</option>
+                <option>Accounting</option>
+                <option>Economics</option>
+            </select>
+            <textarea id="question" placeholder="Describe your topic or question in detail..."></textarea>
+            <button class="btn-post" onclick="createPost()">Publish Post</button>
+        </div>
+
+        <div class="search-container">
+            <input id="search" placeholder="🔍 Filter discussions by keyword..." onkeyup="searchPosts()">
+        </div>
+
+        <div id="board">
+            <div class="post">
+                <div class="post-header">
+                    <div class="author-info">
+                        <div class="avatar">A</div>
+                        <div>
+                            <div style="font-weight: 600;">Admin Team</div>
+                            <div style="font-size: 12px; color: var(--text-secondary);">Moderator</div>
+                        </div>
+                    </div>
+                    <div class="category-tag">General</div>
+                </div>
+                <div class="post-content">Welcome to the EduHub board! Feel free to post your questions about Year 13 subjects here.</div>
+                <div class="post-actions">
+                    <span class="action-btn" onclick="likePost(this)">👍 5</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let postCount = 0;
+
+        function createPost() {
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const category = document.getElementById("category").value;
+            const question = document.getElementById("question").value;
+
+            if (name === "" || question === "") {
+                alert("Please provide a name and a message.");
+                return;
+            }
+
+            postCount++;
+            const postId = "post-" + postCount;
+            const firstLetter = name.charAt(0).toUpperCase();
+            
+            const post = document.createElement("div");
+            post.className = "post";
+            post.id = postId;
+
+            post.innerHTML = `
+                <div class="post-header">
+                    <div class="author-info">
+                        <div class="avatar">${firstLetter}</div>
+                        <div>
+                            <div style="font-weight: 600;">${name}</div>
+                            <div style="font-size: 12px; color: var(--text-secondary);">Student Contributor</div>
+                        </div>
+                    </div>
+                    <div class="category-tag">${category}</div>
+                </div>
+                
+                <div class="post-content" id="content-${postId}">${question}</div>
+                
+                <div class="post-actions">
+                    <span class="action-btn" onclick="likePost(this)">👍 0</span>
+                    <a class="action-btn" href="kanishknand11@gmail.com">✉️ Contact Author (Kanishk Nand)</a>
+                    <span class="action-btn btn-edit" onclick="editPost('${postId}')">✏️ Edit</span>
+                    <span class="action-btn btn-delete" onclick="deletePost('${postId}')">🗑️ Delete</span>
+                </div>
+
+                <div class="replies-area">
+                    <div class="replies"></div>
+                    <div class="reply-input-group">
+                        <input placeholder="Write a reply..." class="replyInput">
+                        <button class="btn-reply" onclick="addReply(this)">Reply</button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById("board").prepend(post);
+
+            // Reset inputs
+            document.getElementById("name").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("question").value = "";
+        }
+
+        function deletePost(id) {
+            if (confirm("Permanently delete this discussion?")) {
+                const element = document.getElementById(id);
+                element.style.opacity = "0";
+                element.style.transform = "translateY(20px)";
+                setTimeout(() => element.remove(), 400);
+            }
+        }
+
+        function editPost(id) {
+            const contentDiv = document.getElementById("content-" + id);
+            const oldText = contentDiv.innerText;
+            const newText = prompt("Update your post:", oldText);
+            
+            if (newText !== null && newText.trim() !== "") {
+                contentDiv.innerText = newText;
+                contentDiv.style.color = "var(--accent-neon)";
+                setTimeout(() => contentDiv.style.color = "var(--text-primary)", 800);
+            }
+        }
+
+        function likePost(btn) {
+            let num = parseInt(btn.innerText.split(" ")[1]);
+            num++;
+            btn.innerText = "👍 " + num;
+            btn.style.color = "var(--accent-neon)";
+            btn.style.borderColor = "var(--accent-neon)";
+        }
+
+        function addReply(btn) {
+            let input = btn.parentElement.querySelector(".replyInput");
+            let text = input.value;
+            if (text === "") return;
+
+            let repliesContainer = btn.parentElement.previousElementSibling;
+            let div = document.createElement("div");
+            div.className = "reply-card";
+            div.innerText = text;
+
+            repliesContainer.appendChild(div);
+            input.value = "";
+        }
+
+        function searchPosts() {
+            let filter = document.getElementById("search").value.toLowerCase();
+            let posts = document.querySelectorAll(".post");
+
+            posts.forEach(post => {
+                let text = post.innerText.toLowerCase();
+                post.style.display = text.includes(filter) ? "block" : "none";
+            });
+        }
+    </script>
+
+</body>
+</html>

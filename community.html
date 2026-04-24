@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduHub | Community</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #38bdf8;
+            --primary-dark: #0ea5e9;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-main: #f1f5f9;
+            --text-dim: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(15, 23, 42, 1) 0px, transparent 50%);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* --- UPDATED NAVBAR STYLES (MATCHING ABOUT US) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: #020617;
+            border-bottom: 1px solid #1e293b;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #38bdf8;
+            text-shadow: 0 0 8px #38bdf8;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #cbd5f5;
+            font-size: 17px;
+            transition: 0.3s;
+            padding: 10px 20px;
+            border-radius: 12px;
+        }
+
+        /* NEON HOVER */
+        .nav-links a:hover {
+            color: #38bdf8;
+            box-shadow: 0 0 10px #38bdf8, 0 0 20px #38bdf8;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(to bottom right, #fff 30%, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        /* --- GRID LAYOUT --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 320px); 
+            gap: 25px;
+            padding: 0 8% 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+            justify-content: center;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 40px 30px;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(8px);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            height: 100%;
+        }
+
+        .success-card {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(56, 189, 248, 0.2);
+            background: rgba(30, 41, 59, 0.9);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.5;
+        }
+
+        /* --- SECTIONS --- */
+        .section {
+            display: none;
+            padding: 40px 8%;
+            max-width: 1000px;
+            margin: auto;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .active { display: block; }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back:hover { color: var(--primary); }
+
+        /* --- FORUM UI --- */
+        .forum-header {
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+        }
+
+        .input-group {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            margin-bottom: 40px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #0f172a;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+        }
+
+        button {
+            padding: 12px 24px;
+            background: var(--primary);
+            color: #000;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #7dd3fc;
+            transform: scale(1.02);
+        }
+
+        /* --- POST STYLING --- */
+        .post {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            margin-top: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .post-name { color: var(--primary); font-weight: 700; }
+
+        .actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-action {
+            background: rgba(255,255,255,0.05);
+            color: var(--text-main);
+            font-size: 0.85rem;
+            padding: 8px 15px;
+        }
+
+        .btn-delete { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+
+        .reply {
+            background: rgba(2, 6, 23, 0.5);
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 12px;
+            border-left: 3px solid var(--primary);
+            font-size: 0.9rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            margin-top: 100px;
+            padding: 40px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">EduHub</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="subjects.html">Subjects</a></li>
+            <li><a href="studytools.html">Study Tools</a></li>
+            <li><a href="community.html">Community</a></li>
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero" id="heroArea">
+        <h1>🌐 Community</h1>
+        <p>Collaborate, share knowledge, and grow together academically.</p>
+    </div>
+
+    <div class="grid" id="homeCards">
+        <div class="card" onclick="openSection('forum')">
+            <h3>💬 Student Forum</h3>
+            <p>Ask questions, share study strategies, and collaborate with peers globally.</p>
+        </div>
+
+        <div class="card" onclick="openSection('discussion')">
+            <h3>🔥 Discussions</h3>
+            <p>Engage in meaningful conversations about modern education trends and AI learning tools.</p>
+        </div>
+
+        <div class="card" onclick="openSection('challenge')">
+            <h3>🏆 Challenges</h3>
+            <p>Participate in structured challenges to build discipline and improve productivity.</p>
+        </div>
+
+        <div class="card success-card" onclick="openSection('success')">
+            <h3>🌟 Success Stories</h3>
+            <p>Discover inspiring journeys of students who achieved excellence using EduHub.</p>
+        </div>
+    </div>
+
+    <div id="forum" class="section">
+        <div class="back" onclick="goBack()">← Back to Overview</div>
+        <div class="forum-header">
+            <h2>Student Forum</h2>
+        </div>
+        <div class="input-group">
+            <input id="name" placeholder="Your Display Name">
+            <textarea id="text" rows="4" placeholder="Share your thoughts or ask a question..."></textarea>
+            <button onclick="addPost()">Publish Discussion</button>
+        </div>
+        <div id="posts"></div>
+    </div>
+
+    <div id="discussion" class="section">
+        <div class="back" onclick="goBack()">← Back</div>
+        <h2>Trending Discussions</h2>
+        <div class="post">
+            <strong class="post-name">AI in Education</strong><br>
+            How is artificial intelligence transforming learning experiences in schools?
+        </div>
+        <div class="post">
+            <strong class="post-name">Exam System Debate</strong><br>
+            Are traditional exams still relevant in modern education?
+        </div>
+    </div>
+
+    <div id="challenge" class="section">
+        <div class="back" onclick="goBack()">← Back</div>
+        <h2>Weekly Challenges</h2>
+        <div class="post">📘 <strong>7-Day Deep Focus Challenge</strong><br>Study at least 2 hours daily and eliminate distractions.</div>
+        <div class="post">📝 <strong>Smart Notes Challenge</strong><br>Create structured notes using active recall.</div>
+    </div>
+
+    <div id="success" class="section">
+        <div class="back" onclick="goBack()">← Back</div>
+        <h2>Success Stories</h2>
+        <div class="post">"Moved from a C to an A by consistently using revision tools."</div>
+        <div class="post">"Study music and planner helped me stay consistent during exams."</div>
+    </div>
+
+    <footer>
+        <p>© 2026 EduHub | Make Your Learning Real</p>
+    </footer>
+
+    <script>
+        let posts = JSON.parse(localStorage.getItem("forum")) || [];
+
+        function save() {
+            localStorage.setItem("forum", JSON.stringify(posts));
+        }
+
+        function openSection(id) {
+            document.getElementById("homeCards").style.display = "none";
+            document.getElementById("heroArea").style.display = "none";
+            document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+            window.scrollTo(0, 0);
+        }
+
+        function goBack() {
+            document.getElementById("homeCards").style.display = "grid";
+            document.getElementById("heroArea").style.display = "block";
+            document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+        }
+
+        function addPost() {
+            let name = document.getElementById("name").value;
+            let text = document.getElementById("text").value;
+
+            if (!name || !text) return alert("Please fill in both fields.");
+
+            posts.unshift({
+                id: Date.now(),
+                name,
+                text,
+                likes: 0,
+                replies: []
+            });
+
+            save();
+            render();
+            document.getElementById("text").value = "";
+        }
+
+        function like(id) {
+            let p = posts.find(p => p.id === id);
+            p.likes++;
+            save();
+            render();
+        }
+
+        function reply(id) {
+            let r = prompt("Write your reply:");
+            if (!r) return;
+            let p = posts.find(p => p.id === id);
+            p.replies.push(r);
+            save();
+            render();
+        }
+
+        function deletePost(id) {
+            if(confirm("Delete this post?")) {
+                posts = posts.filter(p => p.id !== id);
+                save();
+                render();
+            }
+        }
+
+        function render() {
+            let container = document.getElementById("posts");
+            container.innerHTML = "";
+
+            posts.forEach(p => {
+                let div = document.createElement("div");
+                div.className = "post";
+                div.innerHTML = `
+                    <div class="post-meta">
+                        <span class="post-name">${p.name}</span>
+                    </div>
+                    <div class="post-body">${p.text}</div>
+                    <div class="actions">
+                        <button class="btn-action" onclick="like(${p.id})">👍 ${p.likes}</button>
+                        <button class="btn-action" onclick="reply(${p.id})">💬 Reply</button>
+                        <button class="btn-action btn-delete" onclick="onclick=deletePost(${p.id})">🗑️</button>
+                    </div>
+                    ${p.replies.map(r => `<div class="reply"><strong>Reply:</strong> ${r}</div>`).join("")}
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        render();
+    </script>
+
+</body>
+</html>

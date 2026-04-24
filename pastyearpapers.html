@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>EduHub Past Year Papers</title>
+
+    <style>
+        /* PAGE */
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* --- UPDATED NAVBAR STYLES (MATCHING ABOUT US) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: #020617;
+            border-bottom: 1px solid #1e293b;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #38bdf8;
+            text-shadow: 0 0 8px #38bdf8;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #cbd5f5;
+            font-size: 17px;
+            transition: 0.3s;
+            padding: 10px 20px;
+            border-radius: 12px;
+        }
+
+        /* NEON HOVER */
+        .nav-links a:hover {
+            color: #38bdf8;
+            box-shadow: 0 0 10px #38bdf8, 0 0 20px #38bdf8;
+        }
+
+        /* PAGE CONTENT */
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 60px 30px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 50px;
+        }
+
+        /* SUBJECT GRID */
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        /* CARD */
+        .card {
+            background: #0f172a;
+            padding: 35px 20px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 20px rgba(0,0,0,0.6);
+            flex: 1 1 230px; 
+            max-width: 280px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* NEON HOVER FOR SUBJECTS */
+        .card:hover {
+            transform: translateY(-8px) scale(1.05);
+            background: #1e293b;
+            box-shadow: 0 0 15px #38bdf8, 0 0 30px rgba(56, 189, 248, 0.3);
+            border-color: #38bdf8;
+        }
+
+        .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .card:hover .icon {
+            text-shadow: 0 0 10px #38bdf8, 0 0 20px #38bdf8;
+        }
+
+        .card h3 {
+            margin: 10px 0;
+            color: #38bdf8;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">EduHub</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="subjects.html">Subjects</a></li>
+            <li><a href="studytools.html">Study Tools</a></li>
+            <li><a href="community.html">Community</a></li>
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1 class="title">📚 Past Year Examination Papers</h1>
+        <p class="subtitle">Access previous examination papers to improve your exam preparation.</p>
+
+        <div class="grid">
+            <div class="card" onclick="openPaper('https://drive.google.com/drive/folders/1Er7UtrzkKrbaW22zJJ7gc7_ZH-zx5g1z')">
+                <div class="icon">📐</div>
+                <h3>Mathematics</h3>
+                <p>Past exam papers and resources</p>
+            </div>
+
+            <div class="card" onclick="openPaper('https://drive.google.com/drive/folders/1Er7UtrzkKrbaW22zJJ7gc7_ZH-zx5g1z')">
+                <div class="icon">📖</div>
+                <h3>English</h3>
+                <p>Past exam papers and resources</p>
+            </div>
+
+            <div class="card" onclick="openPaper('https://drive.google.com/drive/folders/1Er7UtrzkKrbaW22zJJ7gc7_ZH-zx5g1z')">
+                <div class="icon">📊</div>
+                <h3>Accounting</h3>
+                <p>Past exam papers and resources</p>
+            </div>
+
+            <div class="card" onclick="openPaper('https://drive.google.com/drive/folders/1Er7UtrzkKrbaW22zJJ7gc7_ZH-zx5g1z')">
+                <div class="icon">💻</div>
+                <h3>Computer</h3>
+                <p>Past exam papers and resources</p>
+            </div>
+
+            <div class="card" onclick="openPaper('https://drive.google.com/drive/folders/1Er7UtrzkKrbaW22zJJ7gc7_ZH-zx5g1z')">
+                <div class="icon">💰</div>
+                <h3>Economics</h3>
+                <p>Past exam papers and resources</p>
+            </div>
+
+            <div class="card" onclick="openPaper('https://drive.google.com/drive/folders/1Er7UtrzkKrbaW22zJJ7gc7_ZH-zx5g1z')">
+                <div class="icon">🏛️</div>
+                <h3>History</h3>
+                <p>Past exam papers and resources</p>
+            </div>
+
+            <div class="card" onclick="openPaper('https://drive.google.com/drive/folders/1Er7UtrzkKrbaW22zJJ7gc7_ZH-zx5g1z')">
+                <div class="icon">🔬</div>
+                <h3>Science</h3>
+                <p>Past exam papers and resources</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openPaper(link) {
+            window.open(link, "_blank");
+        }
+    </script>
+
+</body>
+</html>

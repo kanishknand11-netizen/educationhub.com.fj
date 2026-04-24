@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Quiz Generator Pro</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI, sans-serif;
+background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+color:white;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 8%;
+background:#020617;
+border-bottom:1px solid #1e293b;
+}
+
+.logo{
+font-size:26px;
+font-weight:bold;
+color:#38bdf8;
+text-shadow:0 0 8px #38bdf8;
+}
+
+/* NAV LINKS */
+
+.nav-links{
+display:flex;
+list-style:none;
+}
+
+.nav-links li{
+margin-left:30px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#cbd5f5;
+font-size:17px;
+transition:0.3s;
+padding:6px 10px;
+border-radius:6px;
+}
+
+/* NEON HOVER */
+
+.nav-links a:hover{
+color:#38bdf8;
+box-shadow:0 0 10px #38bdf8,
+0 0 20px #38bdf8;
+}
+
+header{
+background:#020617;
+padding:20px;
+text-align:center;
+font-size:28px;
+font-weight:bold;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:30px;
+}
+
+.controls{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+justify-content:center;
+margin-bottom:25px;
+}
+
+input,select,button{
+padding:10px;
+border-radius:8px;
+border:none;
+font-size:15px;
+}
+
+input,select{
+min-width:180px;
+}
+
+button{
+background:#38bdf8;
+color:white;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+button:hover{
+background:#0ea5e9;
+}
+
+.buttonRow{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.rightButton{
+background:#ef4444;
+}
+
+.rightButton:hover{
+background:#dc2626;
+}
+
+.quizBox{
+background:#0f172a;
+padding:30px;
+border-radius:12px;
+box-shadow:0 0 25px rgba(0,0,0,0.6);
+}
+
+.question{
+margin-bottom:20px;
+padding:15px;
+background:#1e293b;
+border-radius:10px;
+}
+
+.options label{
+display:block;
+padding:8px;
+cursor:pointer;
+border-radius:6px;
+margin-top:4px;
+transition:0.2s;
+}
+
+.options label:hover{
+background:#334155;
+}
+
+.options label.correct{
+background:#16a34a;
+color:white;
+}
+
+.options label.wrong{
+background:#dc2626;
+color:white;
+}
+
+.timer{
+font-size:20px;
+margin-bottom:10px;
+color:#38bdf8;
+font-weight:bold;
+}
+
+.progress{
+height:12px;
+background:#334155;
+border-radius:10px;
+margin-bottom:20px;
+overflow:hidden;
+}
+
+.progress-bar{
+height:12px;
+background:#38bdf8;
+width:0%;
+border-radius:10px;
+transition:width 0.4s ease;
+}
+
+.result{
+font-size:22px;
+margin-top:20px;
+font-weight:bold;
+}
+
+.feedback{
+margin-top:10px;
+font-size:18px;
+color:#cbd5e1;
+}
+
+.leaderboard{
+margin-top:30px;
+background:#020617;
+padding:20px;
+border-radius:10px;
+}
+
+.leaderboard ul{
+padding-left:20px;
+}
+
+.correct-answer{
+margin-top:10px;
+font-size:14px;
+color:#cbd5e1;
+}
+
+@media(max-width:700px){
+.navbar{
+padding:18px 20px;
+}
+.container{
+padding:20px;
+}
+.buttonRow{
+flex-direction:column;
+}
+button{
+width:100%;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<div class="logo">EduHub</div>
+
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="subjects.html">Subjects</a>
+<a href="studytools.html">Study Tools</a>
+<a href="community.html">Community</a>
+<a href="about.html">About Us</a>
+
+</div>
+</div>
+
+<header>🎓 Smart Quiz Generator Pro</header>
+
+<div class="container">
+
+<div class="controls">
+<input id="username" placeholder="Enter your name">
+
+<select id="subject">
+<option value="math">Mathematics</option>
+<option value="english">English</option>
+<option value="cs">Computer Science</option>
+<option value="science">Science</option>
+<option value="history">History</option>
+<option value="economics">Economics</option>
+<option value="accounting">Accounting</option>
+</select>
+
+<button onclick="generateQuiz()">Generate Quiz</button>
+</div>
+
+<div class="quizBox">
+
+<div class="timer" id="timer">Time Remaining: 90s</div>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<form id="quizForm"></form>
+
+<button onclick="submitQuiz()" type="button">Submit Quiz</button>
+
+<div class="result" id="result"></div>
+<div class="feedback" id="feedback"></div>
+
+<div class="buttonRow">
+<button onclick="downloadCertificate()" type="button">Download Certificate</button>
+<button class="rightButton" onclick="clearLeaderboard()" type="button">Clear Leaderboard</button>
+</div>
+
+<div class="leaderboard">
+<h3>🏆 Leaderboard</h3>
+<ul id="leaderboardList"></ul>
+</div>
+
+</div>
+</div>
+
+<script>
+let timerInterval;
+let time = 90;
+let quizSubmitted = false;
+let currentQuestions = [];
+
+function startTimer(){
+clearInterval(timerInterval);
+time = 90;
+document.getElementById("timer").innerText = "Time Remaining: " + time + "s";
+
+timerInterval = setInterval(() => {
+time--;
+document.getElementById("timer").innerText = "Time Remaining: " + time + "s";
+
+if(time <= 0){
+clearInterval(timerInterval);
+submitQuiz();
+}
+}, 1000);
+}
+
+const quizDatabase = {
+math:[
+{q:"5² = ?",options:["10","25","20","15"],answer:"25"},
+{q:"12 × 10 ?",options:["120","100","110","90"],answer:"120"},
+{q:"Derivative of x² ?",options:["x","2x","x²","3x"],answer:"2x"},
+{q:"7 × 8 ?",options:["54","56","64","48"],answer:"56"},
+{q:"Square root of 144 ?",options:["12","10","14","16"],answer:"12"},
+{q:"9 × 9 ?",options:["72","81","90","99"],answer:"81"},
+{q:"100 ÷ 5 ?",options:["10","20","15","25"],answer:"20"},
+{q:"6² ?",options:["12","36","18","24"],answer:"36"},
+{q:"Angle sum of triangle?",options:["90","180","360","270"],answer:"180"},
+{q:"15 + 27 ?",options:["42","40","41","43"],answer:"42"},
+{q:"20% of 50 ?",options:["5","10","15","20"],answer:"10"},
+{q:"4³ ?",options:["64","16","32","12"],answer:"64"},
+{q:"30 ÷ 6 ?",options:["5","6","4","3"],answer:"5"},
+{q:"11 × 11 ?",options:["121","111","131","101"],answer:"121"},
+{q:"8 × 7 ?",options:["56","54","64","48"],answer:"56"},
+{q:"3² ?",options:["9","6","3","12"],answer:"9"},
+{q:"15 × 4 ?",options:["60","50","45","55"],answer:"60"},
+{q:"10³ ?",options:["100","1000","10","10000"],answer:"1000"},
+{q:"π approx ?",options:["3.14","2.14","3.41","3.04"],answer:"3.14"},
+{q:"50 ÷ 10 ?",options:["5","10","2","8"],answer:"5"}
+],
+english:[
+{q:"Synonym of Rapid",options:["Slow","Fast","Cold","Weak"],answer:"Fast"},
+{q:"Past tense of Go",options:["Went","Gone","Goed","Going"],answer:"Went"},
+{q:"Opposite of Honest",options:["Dishonest","Kind","True","Polite"],answer:"Dishonest"},
+{q:"Plural of Child",options:["Children","Childs","Childes","Childrens"],answer:"Children"},
+{q:"Synonym of Happy",options:["Joyful","Sad","Angry","Weak"],answer:"Joyful"},
+{q:"Opposite of Hot",options:["Cold","Warm","Heat","Dry"],answer:"Cold"},
+{q:"Verb in 'She runs'",options:["Runs","She","Fast","None"],answer:"Runs"},
+{q:"Adjective in 'Blue sky'",options:["Blue","Sky","Both","None"],answer:"Blue"},
+{q:"Correct spelling?",options:["Receive","Recieve","Receeve","Receve"],answer:"Receive"},
+{q:"Synonym of Big",options:["Large","Tiny","Short","Narrow"],answer:"Large"},
+{q:"Past tense of Eat",options:["Ate","Eat","Eaten","Eating"],answer:"Ate"},
+{q:"Opposite of Early",options:["Late","Soon","Fast","Slow"],answer:"Late"},
+{q:"Noun in 'The cat sleeps'",options:["Cat","Sleeps","The","None"],answer:"Cat"},
+{q:"Plural of Mouse",options:["Mice","Mouses","Mouse","Mices"],answer:"Mice"},
+{q:"Synonym of Smart",options:["Clever","Lazy","Weak","Slow"],answer:"Clever"},
+{q:"Opposite of Strong",options:["Weak","Powerful","Big","Tall"],answer:"Weak"},
+{q:"Correct article for apple",options:["An","A","The","None"],answer:"An"},
+{q:"Past tense of Run",options:["Ran","Run","Running","Runned"],answer:"Ran"},
+{q:"Synonym of Begin",options:["Start","End","Finish","Close"],answer:"Start"},
+{q:"Opposite of Clean",options:["Dirty","Fresh","Clear","Bright"],answer:"Dirty"}
+],
+cs:[
+{q:"HTML stands for?",options:["Hyper Text Markup Language","High Tool Machine Language","Hyperlinks Text Model","Home Tool Mark Language"],answer:"Hyper Text Markup Language"},
+{q:"Programming language?",options:["Python","HTML","HTTP","CSS"],answer:"Python"},
+{q:"Brain of computer?",options:["CPU","RAM","Hard Drive","GPU"],answer:"CPU"},
+{q:"CSS used for?",options:["Styling","Programming","Database","Networking"],answer:"Styling"},
+{q:"Binary uses?",options:["0 and 1","1 and 2","2 and 3","0 and 2"],answer:"0 and 1"},
+{q:"RAM stands for?",options:["Random Access Memory","Read Access Memory","Run Access Memory","Real Access Memory"],answer:"Random Access Memory"},
+{q:"URL means?",options:["Uniform Resource Locator","Universal Resource Link","Uniform Reference Link","Unique Resource Locator"],answer:"Uniform Resource Locator"},
+{q:"Keyboard is?",options:["Input device","Output device","Storage","Processor"],answer:"Input device"},
+{q:"Monitor is?",options:["Output","Input","Memory","Network"],answer:"Output"},
+{q:"JavaScript used for?",options:["Web interactivity","Database","Hardware","Networking"],answer:"Web interactivity"},
+{q:"Operating system example?",options:["Windows","HTML","Python","CSS"],answer:"Windows"},
+{q:"Cloud storage example?",options:["Google Drive","CPU","RAM","GPU"],answer:"Google Drive"},
+{q:"File extension for HTML?",options:[".html",".css",".js",".exe"],answer:".html"},
+{q:"LAN stands for?",options:["Local Area Network","Large Area Network","Logical Area Network","Long Area Network"],answer:"Local Area Network"},
+{q:"IP stands for?",options:["Internet Protocol","Internal Program","Input Process","Internet Program"],answer:"Internet Protocol"},
+{q:"AI means?",options:["Artificial Intelligence","Automatic Internet","Advanced Input","Artificial Internet"],answer:"Artificial Intelligence"},
+{q:"Mouse used for?",options:["Pointing","Typing","Printing","Saving"],answer:"Pointing"},
+{q:"Database example?",options:["MySQL","HTML","CSS","Python"],answer:"MySQL"},
+{q:"Compiler does?",options:["Translate code","Delete code","Run internet","Store files"],answer:"Translate code"},
+{q:"Keyboard shortcut copy?",options:["Ctrl+C","Ctrl+V","Ctrl+X","Ctrl+Z"],answer:"Ctrl+C"}
+],
+science:[
+{q:"H2O is?",options:["Water","Oxygen","Hydrogen","Salt"],answer:"Water"},
+{q:"Planet closest to Sun?",options:["Mercury","Earth","Mars","Venus"],answer:"Mercury"},
+{q:"Human heart pumps?",options:["Blood","Water","Air","Oxygen"],answer:"Blood"},
+{q:"Largest planet?",options:["Earth","Mars","Jupiter","Venus"],answer:"Jupiter"},
+{q:"Human skeleton bones?",options:["206","100","300","150"],answer:"206"},
+{q:"Sun is a?",options:["Star","Planet","Galaxy","Comet"],answer:"Star"},
+{q:"Boiling point of water?",options:["100°C","90°C","80°C","70°C"],answer:"100°C"},
+{q:"Energy from sun?",options:["Solar","Wind","Hydro","Nuclear"],answer:"Solar"},
+{q:"Force pulling objects?",options:["Gravity","Magnetism","Friction","Pressure"],answer:"Gravity"},
+{q:"Gas we breathe?",options:["Oxygen","Nitrogen","Carbon","Helium"],answer:"Oxygen"},
+{q:"Earth satellite?",options:["Moon","Mars","Sun","Venus"],answer:"Moon"},
+{q:"Plant food process?",options:["Photosynthesis","Respiration","Digestion","Evaporation"],answer:"Photosynthesis"},
+{q:"Fastest land animal?",options:["Cheetah","Lion","Tiger","Horse"],answer:"Cheetah"},
+{q:"Freezing point water?",options:["0°C","5°C","10°C","-10°C"],answer:"0°C"},
+{q:"Chemical symbol for O?",options:["Oxygen","Gold","Iron","Silver"],answer:"Oxygen"},
+{q:"Light travels fastest in?",options:["Vacuum","Water","Air","Glass"],answer:"Vacuum"},
+{q:"Organ for breathing?",options:["Lungs","Heart","Brain","Liver"],answer:"Lungs"},
+{q:"Earth layer we live?",options:["Crust","Core","Mantle","Outer core"],answer:"Crust"},
+{q:"Energy stored in food?",options:["Chemical","Solar","Thermal","Nuclear"],answer:"Chemical"},
+{q:"Main gas in atmosphere?",options:["Nitrogen","Oxygen","Carbon","Helium"],answer:"Nitrogen"}
+],
+history:[
+{q:"First US president?",options:["George Washington","Lincoln","Jefferson","Adams"],answer:"George Washington"},
+{q:"World War II ended?",options:["1945","1939","1918","1960"],answer:"1945"},
+{q:"Pyramids located in?",options:["Egypt","India","China","Mexico"],answer:"Egypt"},
+{q:"Roman Empire capital?",options:["Rome","Paris","London","Athens"],answer:"Rome"},
+{q:"Great Wall in?",options:["China","Japan","India","Korea"],answer:"China"},
+{q:"Discovery of America?",options:["1492","1500","1400","1600"],answer:"1492"},
+{q:"World War I started?",options:["1914","1920","1939","1905"],answer:"1914"},
+{q:"Nelson Mandela country?",options:["South Africa","Kenya","Nigeria","Ghana"],answer:"South Africa"},
+{q:"Titanic sank?",options:["1912","1902","1922","1932"],answer:"1912"},
+{q:"Cold War between?",options:["USA & USSR","China & Japan","UK & France","India & Pakistan"],answer:"USA & USSR"},
+{q:"First moon landing?",options:["1969","1959","1979","1980"],answer:"1969"},
+{q:"Industrial Revolution began?",options:["Britain","USA","France","Germany"],answer:"Britain"},
+{q:"Alexander the Great from?",options:["Macedonia","Rome","Egypt","Greece"],answer:"Macedonia"},
+{q:"French Revolution?",options:["1789","1800","1700","1820"],answer:"1789"},
+{q:"Magna Carta signed?",options:["1215","1300","1100","1400"],answer:"1215"},
+{q:"Berlin Wall fell?",options:["1989","1979","1995","1969"],answer:"1989"},
+{q:"First printing press?",options:["Gutenberg","Edison","Newton","Tesla"],answer:"Gutenberg"},
+{q:"Roman numeral X?",options:["10","5","20","50"],answer:"10"},
+{q:"Ancient Olympics in?",options:["Greece","Rome","Egypt","China"],answer:"Greece"},
+{q:"Columbus nationality?",options:["Italian","Spanish","French","British"],answer:"Italian"}
+],
+economics:[
+{q:"GDP means?",options:["Gross Domestic Product","General Domestic Price","Global Development Plan","Gross Demand Production"],answer:"Gross Domestic Product"},
+{q:"Demand law states?",options:["Price up demand down","Price up demand up","Demand constant","Supply constant"],answer:"Price up demand down"},
+{q:"Inflation means?",options:["Rising prices","Falling prices","Stable prices","No change"],answer:"Rising prices"},
+{q:"Market means?",options:["Place to buy and sell","Only selling","Only buying","Bank"],answer:"Place to buy and sell"},
+{q:"Opportunity cost?",options:["Next best alternative","Profit","Loss","Income"],answer:"Next best alternative"},
+{q:"Supply means?",options:["Amount sellers offer","Demand","Profit","Income"],answer:"Amount sellers offer"},
+{q:"Economics studies?",options:["Scarcity","Weather","Biology","Chemistry"],answer:"Scarcity"},
+{q:"Currency of USA?",options:["Dollar","Euro","Yen","Rupee"],answer:"Dollar"},
+{q:"Tax is?",options:["Government charge","Gift","Loan","Investment"],answer:"Government charge"},
+{q:"Import means?",options:["Buy from abroad","Sell abroad","Local trade","None"],answer:"Buy from abroad"},
+{q:"Export means?",options:["Sell abroad","Buy abroad","Local sale","None"],answer:"Sell abroad"},
+{q:"Budget means?",options:["Plan income/expenses","Saving","Tax","Loan"],answer:"Plan income/expenses"},
+{q:"Capital means?",options:["Money for business","City","Profit","Loss"],answer:"Money for business"},
+{q:"Labour means?",options:["Workers","Machines","Money","Goods"],answer:"Workers"},
+{q:"Entrepreneur?",options:["Business starter","Worker","Teacher","Farmer"],answer:"Business starter"},
+{q:"Profit?",options:["Revenue minus cost","Loss","Income","Tax"],answer:"Revenue minus cost"},
+{q:"Loss?",options:["Cost greater revenue","Revenue greater cost","Equal","None"],answer:"Cost greater revenue"},
+{q:"Production means?",options:["Making goods","Selling goods","Buying goods","Saving"],answer:"Making goods"},
+{q:"Consumption?",options:["Using goods","Making goods","Selling goods","Trading"],answer:"Using goods"},
+{q:"Barter system?",options:["Goods exchange","Money trade","Bank trade","Tax trade"],answer:"Goods exchange"}
+],
+accounting:[
+{q:"Accounting Equation?",options:["Assets=Liabilities+Capital","Assets=Capital-Liabilities","Profit=Revenue-Assets","Capital=Assets+Liabilities"],answer:"Assets=Liabilities+Capital"},
+{q:"Assets are?",options:["Resources owned","Debts","Expenses","Income"],answer:"Resources owned"},
+{q:"Liabilities are?",options:["Debts owed","Assets","Income","Profit"],answer:"Debts owed"},
+{q:"Capital means?",options:["Owner investment","Loan","Expense","Revenue"],answer:"Owner investment"},
+{q:"Profit formula?",options:["Revenue-Expenses","Assets-Liabilities","Income-Capital","Loss-Revenue"],answer:"Revenue-Expenses"},
+{q:"Debit entry?",options:["Left side","Right side","Middle","None"],answer:"Left side"},
+{q:"Credit entry?",options:["Right side","Left side","Middle","None"],answer:"Right side"},
+{q:"Ledger used for?",options:["Record accounts","Calculate tax","Write letters","None"],answer:"Record accounts"},
+{q:"Journal used for?",options:["Record transactions","Save money","Loan","Investment"],answer:"Record transactions"},
+{q:"Trial balance checks?",options:["Debit=Credit","Profit","Loss","Assets"],answer:"Debit=Credit"},
+{q:"Balance sheet shows?",options:["Financial position","Profit","Loss","Revenue"],answer:"Financial position"},
+{q:"Income statement shows?",options:["Profit/loss","Assets","Liabilities","Capital"],answer:"Profit/loss"},
+{q:"Revenue means?",options:["Income","Expense","Loss","Capital"],answer:"Income"},
+{q:"Expense means?",options:["Cost","Income","Profit","Capital"],answer:"Cost"},
+{q:"Net profit?",options:["Revenue-Expenses","Assets-Liabilities","Capital-Revenue","None"],answer:"Revenue-Expenses"},
+{q:"Bookkeeping?",options:["Recording transactions","Investing","Saving","Loan"],answer:"Recording transactions"},
+{q:"Cash book records?",options:["Cash transactions","Assets","Loans","Taxes"],answer:"Cash transactions"},
+{q:"Depreciation means?",options:["Asset value decrease","Increase","Profit","Loan"],answer:"Asset value decrease"},
+{q:"Inventory means?",options:["Goods for sale","Cash","Loan","Expense"],answer:"Goods for sale"},
+{q:"Owner equity?",options:["Owner share","Debt","Expense","Income"],answer:"Owner share"}
+]
+};
+
+function generateQuiz(){
+quizSubmitted = false;
+const subject = document.getElementById("subject").value;
+currentQuestions = [...quizDatabase[subject]];
+currentQuestions.sort(() => Math.random() - 0.5);
+
+const form = document.getElementById("quizForm");
+form.innerHTML = "";
+
+currentQuestions.forEach((q,index) => {
+let optionsHTML = "";
+q.options.forEach(opt => {
+optionsHTML += `
+<label>
+<input type="radio" name="q${index}" value="${opt}">
+${opt}
+</label>
+`;
+});
+
+form.innerHTML += `
+<div class="question">
+<b>Q${index+1}. ${q.q}</b>
+<div class="options">
+${optionsHTML}
+</div>
+</div>
+`;
+});
+
+document.getElementById("result").innerHTML = "";
+document.getElementById("feedback").innerHTML = "";
+document.getElementById("progressBar").style.width = "0%";
+startTimer();
+}
+
+function submitQuiz(){
+if(quizSubmitted || currentQuestions.length === 0) return;
+quizSubmitted = true;
+clearInterval(timerInterval);
+
+let score = 0;
+
+currentQuestions.forEach((q,index) => {
+const selected = document.querySelector(`input[name="q${index}"]:checked`);
+const labels = document.querySelectorAll(`input[name="q${index}"]`);
+
+labels.forEach(input => {
+const label = input.parentElement;
+if(input.value === q.answer){
+label.classList.add("correct");
+}
+if(selected && input.value === selected.value && selected.value !== q.answer){
+label.classList.add("wrong");
+}
+input.disabled = true;
+});
+
+if(selected && selected.value === q.answer){
+score++;
+}
+
+const questionDiv = document.querySelectorAll(".question")[index];
+if(questionDiv && !questionDiv.querySelector(".correct-answer")){
+questionDiv.innerHTML += `
+<div class="correct-answer">
+Correct Answer: <span style="color:#22c55e">${q.answer}</span>
+</div>
+`;
+}
+});
+
+const percent = (score / currentQuestions.length) * 100;
+document.getElementById("progressBar").style.width = percent + "%";
+document.getElementById("result").innerText = "Score: " + score + " / " + currentQuestions.length;
+
+let feedback = "";
+if(percent >= 80){
+feedback = "🏆 Excellent performance!";
+}else if(percent >= 50){
+feedback = "👍 Good effort!";
+}else{
+feedback = "📚 Keep studying!";
+}
+
+document.getElementById("feedback").innerText = feedback;
+saveLeaderboard(score);
+}
+
+function saveLeaderboard(score){
+const name = document.getElementById("username").value || "Anonymous";
+let leaderboard = JSON.parse(localStorage.getItem("leaderboard")) || [];
+leaderboard.push({name,score});
+leaderboard.sort((a,b) => b.score - a.score);
+leaderboard = leaderboard.slice(0,5);
+localStorage.setItem("leaderboard", JSON.stringify(leaderboard));
+displayLeaderboard();
+}
+
+function displayLeaderboard(){
+const leaderboard = JSON.parse(localStorage.getItem("leaderboard")) || [];
+const list = document.getElementById("leaderboardList");
+list.innerHTML = "";
+leaderboard.forEach(player => {
+list.innerHTML += `<li>${player.name} - ${player.score}</li>`;
+});
+}
+
+function clearLeaderboard(){
+if(confirm("Clear leaderboard?")){
+localStorage.removeItem("leaderboard");
+displayLeaderboard();
+}
+}
+
+function downloadCertificate(){
+const resultText = document.getElementById("result").innerText.trim();
+if(resultText === ""){
+alert("Please generate and submit the quiz before downloading the certificate.");
+return;
+}
+
+const { jsPDF } = window.jspdf;
+const pdf = new jsPDF("landscape");
+const pageWidth = pdf.internal.pageSize.getWidth();
+const pageHeight = pdf.internal.pageSize.getHeight();
+
+const name = document.getElementById("username").value || "Anonymous";
+const subject = document.getElementById("subject").value;
+const subjectName = subject.charAt(0).toUpperCase() + subject.slice(1);
+const today = new Date().toLocaleDateString();
+
+// Premium blue background
+pdf.setFillColor(10, 35, 66);
+pdf.rect(0, 0, pageWidth, pageHeight, "F");
+
+// Decorative border 1
+pdf.setDrawColor(212, 175, 55);
+pdf.setLineWidth(3);
+pdf.rect(8, 8, pageWidth - 16, pageHeight - 16);
+
+// Decorative border 2
+pdf.setDrawColor(255, 215, 0);
+pdf.setLineWidth(1);
+pdf.rect(14, 14, pageWidth - 28, pageHeight - 28);
+
+// Top heading
+pdf.setTextColor(255, 215, 0);
+pdf.setFont("times", "bold");
+pdf.setFontSize(30);
+pdf.text("CERTIFICATE OF ACHIEVEMENT", pageWidth / 2, 32, {align:"center"});
+
+// Top line
+pdf.setDrawColor(255, 215, 0);
+pdf.setLineWidth(0.8);
+pdf.line(65, 40, pageWidth - 65, 40);
+
+// Subtitle
+pdf.setTextColor(230, 240, 255);
+pdf.setFont("times", "italic");
+pdf.setFontSize(17);
+pdf.text("This prestigious certificate is proudly presented to", pageWidth / 2, 56, {align:"center"});
+
+// Name
+pdf.setTextColor(255, 255, 255);
+pdf.setFont("times", "bold");
+pdf.setFontSize(32);
+pdf.text(name, pageWidth / 2, 78, {align:"center"});
+
+// Body text
+pdf.setTextColor(220, 230, 245);
+pdf.setFont("times", "normal");
+pdf.setFontSize(17);
+pdf.text("For outstanding academic performance and successful completion of the quiz in", pageWidth / 2, 98, {align:"center"});
+
+// Subject
+pdf.setTextColor(255, 215, 0);
+pdf.setFont("times", "bold");
+pdf.setFontSize(24);
+pdf.text(subjectName, pageWidth / 2, 114, {align:"center"});
+
+// Score and date
+pdf.setTextColor(230, 240, 255);
+pdf.setFont("helvetica", "normal");
+pdf.setFontSize(15);
+pdf.text(resultText, pageWidth / 2, 130, {align:"center"});
+pdf.text("Awarded on: " + today, pageWidth / 2, 142, {align:"center"});
+
+// Signature lines
+pdf.setDrawColor(200, 210, 220);
+pdf.setLineWidth(0.8);
+pdf.line(35, 175, 95, 175);
+pdf.line(pageWidth - 95, 175, pageWidth - 35, 175);
+
+// Signature titles
+pdf.setTextColor(255, 255, 255);
+pdf.setFont("helvetica", "bold");
+pdf.setFontSize(13);
+pdf.text("Academic Coordinator", 65, 183, {align:"center"});
+pdf.text("EduHub Assessment Board", pageWidth - 65, 183, {align:"center"});
+
+// Footer motto
+pdf.setTextColor(255, 215, 0);
+pdf.setFont("helvetica", "italic");
+pdf.setFontSize(11);
+pdf.text("Excellence • Leadership • Integrity", pageWidth / 2, 190, {align:"center"});
+
+pdf.save(name.replace(/\s+/g,"_") + "_certificate.pdf");
+}
+
+displayLeaderboard();
+</script>
+
+</body>
+</html>
